@@ -2,7 +2,7 @@ import { PassedInitialConfig } from 'angular-auth-oidc-client';
 
 export const authConfig: PassedInitialConfig = {
   config: {
-    authority: 'https://github.com/',
+    authority: 'https://github.com/.well-known/oauth-authorization-server/login/oauth',
     redirectUrl: window.location.origin,
     postLogoutRedirectUri: window.location.origin,
     clientId: 'Ov23liNoti1fPPAceXCR',
