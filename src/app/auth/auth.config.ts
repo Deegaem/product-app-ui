@@ -2,8 +2,8 @@ import { PassedInitialConfig } from 'angular-auth-oidc-client';
 
 export const authConfig: PassedInitialConfig = {
   config: {
-    authority: 'https://github.com',
-    redirectUrl: window.location.origin + '/products',
+    authority: 'https://github.com/',
+    redirectUrl: window.location.origin,
     postLogoutRedirectUri: window.location.origin,
     clientId: 'Ov23liNoti1fPPAceXCR',
     scope: '', // 'openid profile offline_access ' + your scopes
