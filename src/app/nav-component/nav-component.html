@@ -1,28 +1,17 @@
-<nav class="navbar md:navbar-expand bg-1 fg-2">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container-fluid">
-        <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer"
-            data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-expanded="false"
-            aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon" aria-hidden="true"></span>
-        </button>
-        <dialog class="drawer drawer-end" tabindex="-1" id="navbarTogglerDemo01"
-            aria-labelledby="navbarTogglerDemo01Label">
-            <div class="drawer-header">
-                <h5 class="drawer-title" id="navbarTogglerDemo01Label">Hidden brand</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
-            </div>
-            <div class="drawer-body">
-                <a class="navbar-brand" href="#">Hidden brand</a>
-                <ul class="navbar-nav me-auto mb-2 md:mb-0">
-                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Link</a></li>
-                    <li class="nav-item"><a class="nav-link disabled" aria-disabled="true">Disabled</a></li>
-                </ul>
-                <form class="d-flex" role="search">
-                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
-                    <button class="btn-outline theme-success" type="submit">Search</button>
-                </form>
-            </div>
-        </dialog>
+        <a class="navbar-brand" href="#">MyApp</a>
+
+        <div class="d-flex ms-auto">
+            @if (auth.isAuthenticated$ | async) {
+            <button type="button" class="btn btn-outline-light" (click)="logout()">
+                Log Out
+            </button>
+            } @else {
+            <button type="button" class="btn btn-primary" (click)="login()">
+                Log In
+            </button>
+            }
+        </div>
     </div>
 </nav>

@@ -1,11 +1,27 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { AsyncPipe, DOCUMENT } from '@angular/common';
+import { AuthService } from '@auth0/auth0-angular';
 
 @Component({
   selector: 'app-nav-component',
-  imports: [],
-  templateUrl: './nav-component.html',
-  styleUrl: './nav-component.scss',
+  standalone: true,
+  imports: [AsyncPipe],
+  templateUrl: './nav-component.html'
 })
 export class NavComponent {
+  auth = inject(AuthService);
+  private document = inject(DOCUMENT);
 
+  login(): void {
+    this.auth.loginWithRedirect();
+  }
+
+  logout(): void {
+    this.auth.logout({
+      logoutParams: {
+        returnTo: this.document.location.origin
+      }
+    });
+  }
 }
+
