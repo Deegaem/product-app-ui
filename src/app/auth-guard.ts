@@ -13,5 +13,5 @@ export const authGuard: CanActivateFn = (route, state) => {
   }
 
   // Redirect to the login page if not authenticated
-  return router.createUrlTree(['/login']);
+  return router.createUrlTree(['login']);
 };
