@@ -13,7 +13,8 @@ export class NavComponent {
   private document = inject(DOCUMENT);
 
   login(): void {
-    this.auth.loginWithRedirect();
+    //this.auth.loginWithRedirect();
+    this.auth.loginWithPopup();
   }
 
   logout(): void {
