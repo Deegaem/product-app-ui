@@ -1,3 +1,4 @@
+<!-- product-component.html -->
 <div class="card border-0 shadow-lg bg-body-tertiary rounded mb-3">
     <div class="card-body">
         <h4 class="card-title">{{ product().product_name }}</h4>
@@ -5,9 +6,12 @@
         <p class="card-text">{{ product().description }}</p>
         <h6 class="card-title">Price: {{ product().price | currency:'CHF' }}</h6>
     </div>
-    <div class="card-footer bg-transparent border-0 pt-0 pb-3">
+    <div class="card-footer bg-transparent border-0 pt-0 pb-3 d-flex gap-2">
+        <button type="button" class="btn btn-outline-primary btn-sm" (click)="editProduct()">
+            Edit
+        </button>
         <button type="button" class="btn btn-outline-danger btn-sm" (click)="removeProduct()">
-            Remove Product
+            Remove
         </button>
     </div>
 </div>

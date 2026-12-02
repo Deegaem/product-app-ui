@@ -12,7 +12,9 @@
     <div class="row">
         @for (item of products(); track item.product_id) {
         <div class="col-md-4">
-            <app-product [product]="item" (removeProductEvent)="removeProduct($event)" />
+            <app-product [product]="item" (editProductEvent)="editProduct($event)"
+                (removeProductEvent)="removeProduct($event)" />
+
         </div>
         } @empty {
         <p class="text-muted">No products found.</p>

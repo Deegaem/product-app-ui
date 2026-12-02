@@ -1,3 +1,4 @@
+// product-component.ts
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { Product } from '../../Models/product';
@@ -11,7 +12,12 @@ import { Product } from '../../Models/product';
 })
 export class ProductComponent {
   readonly product = input.required<Product>();
+  readonly editProductEvent = output<Product>();
   readonly removeProductEvent = output<Product>();
+
+  editProduct(): void {
+    this.editProductEvent.emit(this.product());
+  }
 
   removeProduct(): void {
     this.removeProductEvent.emit(this.product());

@@ -1,7 +1,12 @@
+<!-- product-form-component.html -->
 <div class="text-center p-4">
-    <h2>Add Product Form</h2>
+    <h2>{{ isEditMode() ? 'Edit Product' : 'Add Product' }}</h2>
 </div>
-<div class="border-0 shadow-lg bg-body-tertiary rounded p-5">
+
+@if (isLoading()) {
+<p class="text-center text-muted">Loading product details...</p>
+} @else {
+<div class="border-0 shadow-lg bg-body-tertiary rounded p-4 p-md-5">
     <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
         <div class="mb-3 row">
             <label class="col-sm-2 col-form-label" for="product_name">Product Name</label>
@@ -38,8 +43,9 @@
                 Cancel
             </button>
             <button class="btn btn-sm btn-primary" type="submit" [disabled]="productForm.invalid || isSubmitting()">
-                {{ isSubmitting() ? 'Saving...' : 'Submit Form' }}
+                {{ isSubmitting() ? 'Saving...' : isEditMode() ? 'Update Product' : 'Create Product' }}
             </button>
         </div>
     </form>
 </div>
+}

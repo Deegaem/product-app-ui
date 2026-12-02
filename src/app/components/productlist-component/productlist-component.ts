@@ -51,6 +51,12 @@ export class ProductlistComponent implements OnInit {
     this.router.navigate(['/product-form']);
   }
 
+  // Add this method inside ProductlistComponent
+  editProduct(product: Product): void {
+    this.router.navigate(['/product-form', product.product_id]);
+  }
+
+
   async removeProduct(product: Product): Promise<void> {
     const result = await Swal.fire({
       title: 'Delete Product?',
