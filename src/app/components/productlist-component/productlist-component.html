@@ -1,17 +1,22 @@
-<div class="row justify-content-between py-2">
-    <div class="col-auto">
-        <h2>Product List</h2>
-    </div>
-    <div class="col-auto">
-        <button type="button" class="btn btn-outline-primary" (click)="addProduct()">
-            Add Product
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Products</h2>
+        <button type="button" class="btn btn-primary" (click)="addProduct()">
+            + Add Product
         </button>
     </div>
-</div>
-<div class="row">
-    @for (product of products(); track product.product_id ) {
-    <div class="col-md-6 col-lg-3">
-        <app-product [product]="product" (removeProductEvent)="removeProduct($event)"></app-product>
+
+    @if (isLoading()) {
+    <p class="text-muted">Loading products...</p>
+    } @else {
+    <div class="row">
+        @for (item of products(); track item.product_id) {
+        <div class="col-md-4">
+            <app-product [product]="item" (removeProductEvent)="removeProduct($event)" />
+        </div>
+        } @empty {
+        <p class="text-muted">No products found.</p>
+        }
     </div>
     }
 </div>

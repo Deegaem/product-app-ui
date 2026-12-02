@@ -1,23 +1,23 @@
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container-md">
+        <a class="navbar-brand" routerLink="/">Product App</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01"
             aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
-            <a class="navbar-brand" href="#">Product App</a>
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                 <li class="nav-item">
-                    <a class="nav-link" routerLink="products">Product List</a>
+                    <a class="nav-link" routerLink="/products" routerLinkActive="active">Product List</a>
                 </li>
             </ul>
             <div class="d-flex ms-auto">
                 @if (auth.isAuthenticated$ | async) {
-                <button type="button" class="btn-text theme-secondary" (click)="logout()">
+                <button type="button" class="btn btn-outline-secondary" (click)="logout()">
                     Log Out
                 </button>
                 } @else {
-                <button type="button" class="btn-text theme-secondary" (click)="login()">
+                <button type="button" class="btn btn-primary" (click)="login()">
                     Log In
                 </button>
                 }

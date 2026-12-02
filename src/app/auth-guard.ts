@@ -1,14 +1,12 @@
 import { inject } from '@angular/core';
-import { CanActivateFn, Router } from '@angular/router';
+import { CanActivateFn } from '@angular/router';
 import { AuthService } from '@auth0/auth0-angular';
 import { filter, firstValueFrom, switchMap } from 'rxjs';
-import Swal from 'sweetalert2'
+import Swal from 'sweetalert2';
 
-export const authGuard: CanActivateFn = async (route, state) => {
+export const authGuard: CanActivateFn = async () => {
   const authService = inject(AuthService);
-  const router = inject(Router);
 
-  // Wait for Auth0 to finish loading, then get the boolean value
   const isAuthenticated = await firstValueFrom(
     authService.isLoading$.pipe(
       filter((isLoading) => !isLoading),
@@ -18,13 +16,15 @@ export const authGuard: CanActivateFn = async (route, state) => {
 
   if (isAuthenticated) {
     return true;
-  } else {
-    // Redirect to a custom login page or trigger Auth0 login
-    Swal.fire({
-      text: 'Please Login',
-      confirmButtonText: 'ok'
-    })
-    return false;
   }
+
+  await Swal.fire({
+    icon: 'info',
+    title: 'Authentication Required',
+    text: 'Please log in to view this page.',
+    confirmButtonText: 'OK',
+  });
+
+  return false;
 };
 

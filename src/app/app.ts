@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NavComponent } from './nav-component/nav-component';
 
@@ -6,8 +6,8 @@ import { NavComponent } from './nav-component/nav-component';
   selector: 'app-root',
   imports: [RouterOutlet, NavComponent],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class App {
-  protected readonly title = signal('product-app-ui');
-}
+export class App { }
+

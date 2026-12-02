@@ -1,32 +1,33 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Product } from '../Models/product';
+import { CreateProductDto, Product } from '../Models/product';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ProductService {
-  http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
+  private readonly apiUrl = 'https://www.product-app.ch/products';
 
-  public getProducts(): Observable<Product[]> {
-    return this.http.get<Product[]>(`https://www.product-app.ch/products`);
+  getProducts(): Observable<Product[]> {
+    return this.http.get<Product[]>(this.apiUrl);
   }
 
-  public getProduct(id: number): Observable<Product> {
-    return this.http.get<Product>(`https://www.product-app.ch/products/${id}`);
+  getProduct(id: string): Observable<Product> {
+    return this.http.get<Product>(`${this.apiUrl}/${id}`);
   }
 
-  public addProduct(product: Product): Observable<Product> {
-    return this.http.post<Product>(`https://www.product-app.ch/products`, product);
+  addProduct(product: CreateProductDto): Observable<Product> {
+    return this.http.post<Product>(this.apiUrl, product);
   }
 
-  public updateProduct(product: Product): Observable<Product> {
-    return this.http.put<Product>(`https://www.product-app.ch/products`, product);
+  updateProduct(product: Product): Observable<Product> {
+    return this.http.put<Product>(`${this.apiUrl}/${product.product_id}`, product);
   }
 
-  public removeProduct(id: String): Observable<{}> {
-    return this.http.delete(`https://www.product-app.ch/products/${id}`);
+  removeProduct(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
-
 }
+

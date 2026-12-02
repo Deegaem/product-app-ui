@@ -4,6 +4,9 @@ import { ProductFormComponent } from './components/product-form-component/produc
 import { authGuard } from './auth-guard';
 
 export const routes: Routes = [
+    { path: '', redirectTo: 'products', pathMatch: 'full' },
     { path: 'products', component: ProductlistComponent, canActivate: [authGuard] },
-    { path: 'product-form', component: ProductFormComponent }
+    { path: 'product-form', component: ProductFormComponent, canActivate: [authGuard] },
+    { path: '**', redirectTo: 'products' },
 ];
+

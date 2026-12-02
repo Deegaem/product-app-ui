@@ -4,3 +4,5 @@ export interface Product {
     description: string;
     price: number;
 }
+
+export type CreateProductDto = Omit<Product, 'product_id'>;
