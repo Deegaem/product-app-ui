@@ -1,28 +1,30 @@
+// app.config.ts
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authHttpInterceptorFn, provideAuth0 } from '@auth0/auth0-angular';
 import { routes } from './app.routes';
+import { environment } from '../environments/environment';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    provideRouter(routes, withComponentInputBinding()), // Binds route :id directly to input()
     provideHttpClient(withInterceptors([authHttpInterceptorFn])),
     provideAuth0({
-      domain: 'dev-nqemxynrkqrqikki.us.auth0.com',
-      clientId: 'HZFXs5CuWfAfTWZ4qF2givF42CpWQEiK',
+      domain: environment.auth0.domain,
+      clientId: environment.auth0.clientId,
       authorizationParams: {
         redirect_uri: window.location.origin,
-        audience: 'https://www.product-app.ch/',
+        audience: environment.auth0.audience,
       },
       httpInterceptor: {
         allowedList: [
           {
-            uri: 'https://www.product-app.ch/*',
+            uri: environment.auth0.allowedApiUri,
             tokenOptions: {
               authorizationParams: {
-                audience: 'https://www.product-app.ch/',
+                audience: environment.auth0.audience,
               },
             },
           },
@@ -31,3 +33,4 @@ export const appConfig: ApplicationConfig = {
     }),
   ],
 };
+
