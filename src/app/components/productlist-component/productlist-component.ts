@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
-import { finalize } from 'rxjs';
+import { finalize, take } from 'rxjs';
 import Swal from 'sweetalert2';
 import { Product } from '../../Models/product';
 import { ProductService } from '../../services/product-service';
@@ -130,7 +130,7 @@ export class ProductlistComponent implements OnInit {
 
     this.productService
       .removeProduct(product.product_id)
-      .pipe(takeUntilDestroyed(this.destroyRef))
+      .pipe(take(1))
       .subscribe({
         next: () => {
           this.products.update((items) =>
