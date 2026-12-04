@@ -6,18 +6,50 @@
         </button>
     </div>
 
+    <!-- Search & Sort Controls -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="input-group">
+                <input type="text" class="form-control" placeholder="Search by name or description..."
+                    aria-label="Search products" [value]="searchTerm()" (input)="onSearch($event)" />
+                @if (searchTerm()) {
+                <button type="button" class="btn btn-outline-secondary" (click)="clearSearch()">
+                    Clear
+                </button>
+                }
+            </div>
+        </div>
+
+        <div class="col-md-6 d-flex gap-2 justify-content-md-end">
+            <select class="form-select w-auto" aria-label="Sort products by" [value]="sortField()"
+                (change)="onSortFieldChange($event)">
+                <option value="product_name">Sort by Name</option>
+                <option value="price">Sort by Price</option>
+            </select>
+
+            <button type="button" class="btn btn-outline-secondary" (click)="toggleSortDirection()">
+                {{ sortDirection() === 'asc' ? '↑ Asc' : '↓ Desc' }}
+            </button>
+        </div>
+    </div>
+
     @if (isLoading()) {
     <p class="text-muted">Loading products...</p>
     } @else {
     <div class="row">
-        @for (item of products(); track item.product_id) {
-        <div class="col-md-4">
+        @for (item of filteredProducts(); track item.product_id) {
+        <div class="col-md-4 mb-3">
             <app-product [product]="item" (editProductEvent)="editProduct($event)"
                 (removeProductEvent)="removeProduct($event)" />
-
         </div>
         } @empty {
-        <p class="text-muted">No products found.</p>
+        <p class="text-muted">
+            @if (searchTerm()) {
+            No products match "{{ searchTerm() }}".
+            } @else {
+            No products found.
+            }
+        </p>
         }
     </div>
     }

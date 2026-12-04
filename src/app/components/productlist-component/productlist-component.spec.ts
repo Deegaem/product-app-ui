@@ -43,6 +43,54 @@ describe('ProductlistComponent', () => {
     expect(cards.length).toBe(2);
   });
 
+  it('should filter products when searching by name or description', () => {
+    const fixture = TestBed.createComponent(ProductlistComponent);
+    fixture.detectChanges();
+
+    const searchInput: HTMLInputElement = fixture.nativeElement.querySelector('input[type="text"]');
+    searchInput.value = 'Item B';
+    searchInput.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    const cards = fixture.nativeElement.querySelectorAll('app-product');
+    expect(cards.length).toBe(1);
+    expect(fixture.nativeElement.textContent).toContain('Item B');
+  });
+
+  it('should reset search when clear button is clicked', () => {
+    const fixture = TestBed.createComponent(ProductlistComponent);
+    fixture.detectChanges();
+
+    const searchInput: HTMLInputElement = fixture.nativeElement.querySelector('input[type="text"]');
+    searchInput.value = 'NonExistent';
+    searchInput.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelectorAll('app-product').length).toBe(0);
+
+    const clearBtn: HTMLButtonElement = fixture.nativeElement.querySelector('.input-group button');
+    clearBtn.click();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelectorAll('app-product').length).toBe(2);
+  });
+
+  it('should sort products by price descending', () => {
+    const fixture = TestBed.createComponent(ProductlistComponent);
+    fixture.detectChanges();
+
+    const select: HTMLSelectElement = fixture.nativeElement.querySelector('select');
+    select.value = 'price';
+    select.dispatchEvent(new Event('change'));
+
+    fixture.componentInstance.toggleSortDirection();
+    fixture.detectChanges();
+
+    const sorted = (fixture.componentInstance as any).filteredProducts();
+    expect(sorted[0].product_id).toBe('2');
+    expect(sorted[1].product_id).toBe('1');
+  });
+
   it('should navigate to /product-form when addProduct is called', () => {
     const fixture = TestBed.createComponent(ProductlistComponent);
     const router = TestBed.inject(Router);
